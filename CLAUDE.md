@@ -1,4 +1,4 @@
-# CLAUDE.md — anthonydakemusic-v3
+# CLAUDE.md — anthonydakemusic
 
 Read this before touching anything. It describes the site as it stands on `main`, which is what is live.
 
@@ -6,8 +6,9 @@ Read this before touching anything. It describes the site as it stands on `main`
 
 The website of Anthony Dake, music producer in Columbus, OH. Brand line: **Architect of Sound**. The site is about production only and sells one offer, **A Full Build** (production, vocals, mix, and master). It also has a small store for digital downloads, paid through Square.
 
-- **Live site**: https://www.anthonydakemusic.com (Vercel project `anthonydakemusic-v3`, auto-deploys `main`)
-- **Repo**: https://github.com/anthonydake/anthonydakemusic-v3 (public: never put a secret or a private file's address in it)
+- **Live site**: https://www.anthonydakemusic.com (Vercel project `anthonydakemusic`, auto-deploys `main`)
+- **Repo**: https://github.com/anthonydake/anthonydakemusic (public: never put a secret or a private file's address in it)
+- **Versions**: v1 = the Dec 2025 site (repo `anthonydake/anthonydakemusic-v1`, archived). v3 = the earlier site, 31 Dec 2025 to 24 Nov 2026 (tag `v3`, same commit as `earlier-site`). v4 = the site live since 24 Nov 2026 (tag `v4`, commit `a41c868`). There is no v2.
 - **State**: this site went live on 24 Nov 2026, at Anthony's word ("push it and go live"), replacing the earlier drummer-and-producer design. The tag `earlier-site` is the last commit of the old site. Every change is made on its own branch (see How a change reaches the site); there is no standing preview branch.
 
 ## Rules that come with the work (Anthony's)
@@ -226,11 +227,11 @@ Anthony's decision (24 Nov 2026): the earlier pages are removed from the site so
 
 ## Local environment (Anthony's Mac)
 
-- **Active clone**: `~/anthonydakemusic-v3`. Always work there.
+- **Active clone**: `~/anthonydakemusic`. Always work there.
 - Until 24 Nov 2026 Claude in Cowork pushed from its own sandbox through a git bundle in `~/Downloads` and a script run on this Mac. That route is retired; do not revive it.
-- **Do not use**: `~/Documents/GitHub/anthonydakemusic-v3` (stale GitHub Desktop clone with a divergent history) or `~/anthonydakemusic` (the old v1 project, linked to the wrong Vercel project).
+- **Do not use** (both moved to `~/Archive/` on 27 Nov 2026): `~/Archive/anthonydakemusic-v3-stale-copy` (stale GitHub Desktop clone with a divergent history) and `~/Archive/anthonydakemusic-v1` (the old v1 project; its origin is `anthonydake/anthonydakemusic-v1`, archived read-only on GitHub).
 - Node, npm and `claude` come from **fnm**; they are on PATH in a normal Terminal login shell. Non-login contexts (`osascript do shell script`, cron) need `export PATH=$PATH:/opt/homebrew/bin` and will not see fnm shims.
-- A second Vercel project, `anthonydakemusic-v3-mxrl`, also builds every push to this repo. It is a leftover; ask before removing it.
+- Preview URLs follow the pattern `anthonydakemusic-<hash>-anthonydakes-projects.vercel.app` (one per branch push, behind Vercel login). There is no second Vercel project any more (the earlier `anthonydakemusic-v3-mxrl` duplicate and the v1 project were deleted on 27 Nov 2026).
 
 ## History, briefly
 
@@ -246,3 +247,4 @@ Anthony's decision (24 Nov 2026): the earlier pages are removed from the site so
 - 24 Nov 2026, night: the push guard and the visual check came in from Claude Code on his Mac (commits `1d7f196`, `703d17f`, `bb201d6`). Then Anthony settled how changes are made ("i agree. do it."): Claude Code is the only builder, `new-site` is the preview and `main` is live, two speeds, and this file is the source of truth for every decision (How a change reaches the site; rules 1 and 7).
 - 25 Nov 2026: Ohio sales tax in the store checkout (`store/ohio-sales-tax`, merged to `main` the same day). Every item needs a `taxCategory`; the cart asks for the buyer's state before Square creates the payment link; `lib/store/tax.ts` holds the rate, the state, the categories and the math. Follow-up polish (`store/cart-polish`, 27 Nov 2026): the state picker's "Needed" badge, column-wide cents, the tax label kept on one line at 320 px, and `scripts/local-site.mjs` + `scripts/site-check.mjs` now walk the whole cart.
 - 27 Nov 2026: changed how branches are kept: one branch per change (named for the thing), deleted once merged. `new-site` retired (deleted locally and on origin) — it was already in `main`, and a standing branch was confusing the convention (the two "store/*" branches went through here cleanly and this file now names that as the rule). See rule 1 and How a change reaches the site.
+- 27 Nov 2026: rename, at Anthony's word, by Cowork. GitHub `anthonydake/anthonydakemusic-v3` → `anthonydake/anthonydakemusic`; the old v1 repo kept its URL redirect but was moved aside as `anthonydake/anthonydakemusic-v1` (archived, read-only). Vercel project `anthonydakemusic-v3` → `anthonydakemusic` (same project ID, same domains, same Git link); the duplicate `anthonydakemusic-v3-mxrl` and the old v1 Vercel project were deleted. Tags `v3` (= `earlier-site`) and `v4` (= `a41c868`, "Go live") pinned the two most recent eras. On this Mac: `~/anthonydakemusic-v3` → `~/anthonydakemusic`; the stale GitHub Desktop copy and the old v1 clone moved to `~/Archive/`. Names only — no code changed.

@@ -542,7 +542,7 @@ try {
   // --- where the receipt's images are served from
   const sha = "0123456789abcdef0123456789abcdef01234567";
   const live = receiptAssetBase();
-  Object.assign(process.env, { VERCEL_ENV: "preview", VERCEL_GIT_REPO_OWNER: "anthonydake", VERCEL_GIT_REPO_SLUG: "anthonydakemusic-v3", VERCEL_GIT_COMMIT_SHA: sha });
+  Object.assign(process.env, { VERCEL_ENV: "preview", VERCEL_GIT_REPO_OWNER: "anthonydake", VERCEL_GIT_REPO_SLUG: "anthonydakemusic", VERCEL_GIT_COMMIT_SHA: sha });
   const preview = receiptAssetBase();
   process.env.VERCEL_GIT_COMMIT_SHA = "main; rm -rf";
   const oddSha = receiptAssetBase();
@@ -555,7 +555,7 @@ try {
     live === "https://www.anthonydakemusic.com/email" &&
       production === live &&
       oddSha === live &&
-      preview === `https://raw.githubusercontent.com/anthonydake/anthonydakemusic-v3/${sha}/public/email`,
+      preview === `https://raw.githubusercontent.com/anthonydake/anthonydakemusic/${sha}/public/email`,
     JSON.stringify({ live, preview, oddSha, production })
   );
   check("a trailing slash on the image folder does no harm", built.html.includes('src="https://www.anthonydakemusic.com/email/receipt-mark.png"') && !built.html.includes("email//"));

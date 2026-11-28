@@ -1,6 +1,6 @@
 {
-  "name": "anthonydakemusic-v3",
-  "version": "0.1.0",
+  "name": "anthonydakemusic",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "site": "node site/build.mjs",
